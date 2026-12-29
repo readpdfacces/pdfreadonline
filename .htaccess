@@ -1,0 +1,16 @@
+
+RewriteOptions inherit
+
+<IfModule mod_rewrite.c>
+ 
+RewriteEngine on
+ 
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php
+
+RewriteRule ^([0-9a-zA-Z]+)$    ./?book=$1
+
+RewriteCond %{QUERY_STRING} (^|&)book=160983755X($|&)
+RewriteRule ^$ /404? [L,R=301]
+</IfModule>
